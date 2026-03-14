@@ -177,7 +177,7 @@ const Dashboard = () => {
                 <header className="content-header">
                     <div className="header-left">
                         <h1 className="animate__animated animate__fadeIn">
-                            Welcome back, Pranaus!
+                            Welcome back, Pranau!
                             <i className="fas fa-hand-peace hand-icon"></i>
                         </h1>
                         <p>Manage your hotel efficiently with real-time updates</p>
