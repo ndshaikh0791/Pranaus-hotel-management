@@ -216,7 +216,6 @@ const FoodModification = () => {
     ];
 
     const categories = ['all', 'Main Course', 'Rice', 'Bread', 'Dessert', 'Beverages'];
-    const cuisines = ['all', 'North Indian', 'Hyderabadi', 'South Indian', 'Chinese'];
 
     const getStatusBadge = (status) => {
         switch(status) {
@@ -270,104 +269,133 @@ const FoodModification = () => {
 
     return (
         <div className="foodmodification-container">
-            {/* Header */}
-            <div className="foodmodification-header">
-                <div className="header-left">
-                    <h1>
-                        <i className="fas fa-utensils"></i>
-                        Food & Beverages
-                    </h1>
-                    <p>Manage menu, food orders, and restaurant operations</p>
-                </div>
-                <div className="header-right">
-                    <button className="add-item-btn" onClick={() => setShowAddItem(true)}>
-                        <i className="fas fa-plus-circle"></i>
-                        Add Menu Item
-                    </button>
-                    <button className="orders-btn">
-                        <i className="fas fa-shopping-cart"></i>
-                        Current Orders
-                        <span className="badge">{orderStats.pending + orderStats.preparing}</span>
-                    </button>
+            {/* Premium Header */}
+            <div className="premium-header">
+                <div className="header-gradient"></div>
+                <div className="header-content">
+                    <div className="header-left">
+                        <div className="brand-badge">
+                            <span className="brand-naushad">Food</span>
+                            <span className="brand-pranav">Beverages</span>
+                        </div>
+                        <h1 className="welcome-title">
+                            <i className="fas fa-utensils"></i>
+                            Food Management
+                        </h1>
+                        <p className="welcome-subtitle">
+                            <i className="fas fa-fire"></i>
+                            Manage menu, orders & kitchen operations
+                        </p>
+                    </div>
+                    <div className="header-right">
+                        <button className="add-item-btn" onClick={() => setShowAddItem(true)}>
+                            <i className="fas fa-plus-circle"></i>
+                            Add Item
+                        </button>
+                        <button className="orders-btn">
+                            <i className="fas fa-shopping-cart"></i>
+                            Orders
+                            <span className="badge">{orderStats.pending + orderStats.preparing}</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
             {/* Stats Cards */}
-            <div className="food-stats">
+            <div className="stats-grid">
                 <div className="stat-card total">
-                    <div className="stat-icon">
+                    <div className="stat-icon blue-glow">
                         <i className="fas fa-utensils"></i>
                     </div>
-                    <div className="stat-info">
-                        <h3>Menu Items</h3>
-                        <p className="stat-number">{menuStats.total}</p>
-                        <span className="stat-trend">{menuStats.available} available</span>
+                    <div className="stat-content">
+                        <span className="stat-label">MENU ITEMS</span>
+                        <div className="stat-value">{menuStats.total}</div>
+                        <span className="stat-footer">
+                            <i className="fas fa-check-circle"></i> {menuStats.available} available
+                        </span>
                     </div>
                 </div>
+
                 <div className="stat-card popular">
-                    <div className="stat-icon">
+                    <div className="stat-icon orange-glow">
                         <i className="fas fa-star"></i>
                     </div>
-                    <div className="stat-info">
-                        <h3>Popular Items</h3>
-                        <p className="stat-number">{menuStats.popular}</p>
-                        <span className="stat-trend">Rating 4.5+</span>
+                    <div className="stat-content">
+                        <span className="stat-label">POPULAR</span>
+                        <div className="stat-value">{menuStats.popular}</div>
+                        <span className="stat-footer positive">
+                            <i className="fas fa-arrow-up"></i> 4.5+ rating
+                        </span>
                     </div>
                 </div>
+
                 <div className="stat-card veg">
-                    <div className="stat-icon">
+                    <div className="stat-icon green-glow">
                         <i className="fas fa-leaf"></i>
                     </div>
-                    <div className="stat-info">
-                        <h3>Veg Items</h3>
-                        <p className="stat-number">{menuStats.veg}</p>
-                        <span className="stat-trend">{menuStats.nonVeg} Non-Veg</span>
+                    <div className="stat-content">
+                        <span className="stat-label">VEG ITEMS</span>
+                        <div className="stat-value">{menuStats.veg}</div>
+                        <span className="stat-footer">
+                            <i className="fas fa-drumstick-bite"></i> {menuStats.nonVeg} Non-Veg
+                        </span>
                     </div>
                 </div>
+
                 <div className="stat-card orders">
-                    <div className="stat-icon">
+                    <div className="stat-icon purple-glow">
                         <i className="fas fa-shopping-cart"></i>
                     </div>
-                    <div className="stat-info">
-                        <h3>Active Orders</h3>
-                        <p className="stat-number">{orderStats.pending + orderStats.preparing}</p>
-                        <span className="stat-trend">{orderStats.ready} ready</span>
-                    </div>
-                </div>
-                <div className="stat-card completed">
-                    <div className="stat-icon">
-                        <i className="fas fa-check-circle"></i>
-                    </div>
-                    <div className="stat-info">
-                        <h3>Completed</h3>
-                        <p className="stat-number">{orderStats.delivered}</p>
-                        <span className="stat-trend">Today</span>
+                    <div className="stat-content">
+                        <span className="stat-label">ACTIVE ORDERS</span>
+                        <div className="stat-value">{orderStats.pending + orderStats.preparing}</div>
+                        <span className="stat-footer warning">
+                            <i className="fas fa-clock"></i> {orderStats.ready} ready
+                        </span>
                     </div>
                 </div>
             </div>
 
+            {/* Summary Bar */}
+            <div className="summary-bar">
+                <div className="summary-item">
+                    <span className="summary-label">Today's Orders</span>
+                    <span className="summary-value">{orderStats.total}</span>
+                </div>
+                <div className="divider"></div>
+                <div className="summary-item">
+                    <span className="summary-label">Preparing</span>
+                    <span className="summary-value warning">{orderStats.preparing}</span>
+                </div>
+                <div className="divider"></div>
+                <div className="summary-item">
+                    <span className="summary-label">Ready to Serve</span>
+                    <span className="summary-value positive">{orderStats.ready}</span>
+                </div>
+            </div>
+
             {/* Tabs */}
-            <div className="food-tabs">
+            <div className="quick-tabs">
                 <button 
                     className={`tab-btn ${activeTab === 'menu' ? 'active' : ''}`}
                     onClick={() => setActiveTab('menu')}
                 >
                     <i className="fas fa-book-open"></i>
-                    Menu Management
+                    Menu
                 </button>
                 <button 
                     className={`tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
                     onClick={() => setActiveTab('orders')}
                 >
                     <i className="fas fa-truck"></i>
-                    Food Orders
+                    Orders
                 </button>
                 <button 
                     className={`tab-btn ${activeTab === 'kitchen' ? 'active' : ''}`}
                     onClick={() => setActiveTab('kitchen')}
                 >
                     <i className="fas fa-fire"></i>
-                    Kitchen Display
+                    Kitchen
                 </button>
                 <button 
                     className={`tab-btn ${activeTab === 'inventory' ? 'active' : ''}`}
@@ -380,15 +408,18 @@ const FoodModification = () => {
 
             {/* Menu Tab */}
             {activeTab === 'menu' && (
-                <div className="menu-section">
-                    <div className="menu-filters">
-                        <div className="filter-group">
-                            <label>Category:</label>
-                            <div className="filter-buttons">
+                <div className="section-container">
+                    <div className="section-header">
+                        <div className="section-title">
+                            <i className="fas fa-book-open"></i>
+                            <h2>Menu Items</h2>
+                        </div>
+                        <div className="section-actions">
+                            <div className="filter-group">
                                 {categories.map(cat => (
                                     <button
                                         key={cat}
-                                        className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
+                                        className={`filter-chip ${selectedCategory === cat ? 'active' : ''}`}
                                         onClick={() => setSelectedCategory(cat)}
                                     >
                                         {cat === 'all' ? 'All' : cat}
@@ -396,29 +427,25 @@ const FoodModification = () => {
                                 ))}
                             </div>
                         </div>
-                        <div className="search-box">
-                            <i className="fas fa-search"></i>
-                            <input type="text" placeholder="Search menu items..." />
-                        </div>
                     </div>
 
                     <div className="menu-grid">
                         {filteredMenu.map(item => (
                             <div key={item.id} className="menu-card">
                                 <div className="menu-card-header">
-                                    <div className="menu-image">{item.image}</div>
-                                    <div className="menu-info">
+                                    <div className="menu-icon">{item.image}</div>
+                                    <div className="menu-title">
                                         <h3>{item.name}</h3>
-                                        <p className="menu-category">{item.category} • {item.cuisine}</p>
+                                        <span className="menu-category">{item.category}</span>
                                     </div>
-                                    <div className="menu-price">
+                                    <div className="menu-price-tag">
                                         <span className="price">₹{item.price}</span>
-                                        <span className="tax">+{item.tax}% GST</span>
+                                        <span className="tax">+{item.tax}%</span>
                                     </div>
                                 </div>
 
                                 <div className="menu-card-body">
-                                    <p className="menu-description">{item.description}</p>
+                                    <p className="menu-desc">{item.description}</p>
                                     
                                     <div className="menu-tags">
                                         {item.tags.map(tag => (
@@ -426,18 +453,18 @@ const FoodModification = () => {
                                         ))}
                                     </div>
 
-                                    <div className="menu-details">
-                                        <div className="detail-item">
+                                    <div className="menu-meta">
+                                        <div className="meta-item">
                                             <i className="fas fa-clock"></i>
                                             <span>{item.preparationTime}</span>
                                         </div>
-                                        <div className="detail-item">
+                                        <div className="meta-item">
                                             <i className="fas fa-fire"></i>
                                             <span>{item.calories}</span>
                                         </div>
-                                        <div className="detail-item">
+                                        <div className="meta-item">
                                             <i className="fas fa-shopping-cart"></i>
-                                            <span>{item.totalOrders} orders</span>
+                                            <span>{item.totalOrders}</span>
                                         </div>
                                     </div>
 
@@ -445,26 +472,17 @@ const FoodModification = () => {
                                         <div className="stars">
                                             {getRatingStars(item.rating)}
                                         </div>
-                                        <span className="rating-value">{item.rating}</span>
-                                    </div>
-
-                                    <div className="ingredients">
-                                        <h4>Ingredients:</h4>
-                                        <p>{item.ingredients.join(', ')}</p>
+                                        <span className="rating-num">{item.rating}</span>
                                     </div>
                                 </div>
 
                                 <div className="menu-card-footer">
                                     <button className="action-btn edit" onClick={() => setSelectedItem(item)}>
                                         <i className="fas fa-edit"></i>
-                                        Edit
                                     </button>
-                                    <button className="action-btn availability">
+                                    <button className={`action-btn status ${item.available ? 'active' : ''}`}>
                                         <i className={`fas ${item.available ? 'fa-check-circle' : 'fa-times-circle'}`}></i>
-                                        {item.available ? 'Available' : 'Unavailable'}
-                                    </button>
-                                    <button className="action-btn delete">
-                                        <i className="fas fa-trash"></i>
+                                        {item.available ? 'Available' : 'Out'}
                                     </button>
                                 </div>
                             </div>
@@ -475,15 +493,11 @@ const FoodModification = () => {
 
             {/* Orders Tab */}
             {activeTab === 'orders' && (
-                <div className="orders-section">
-                    <div className="orders-header">
-                        <h3>Active Food Orders</h3>
-                        <div className="order-filters">
-                            <button className="filter-btn active">All</button>
-                            <button className="filter-btn">Pending</button>
-                            <button className="filter-btn">Preparing</button>
-                            <button className="filter-btn">Ready</button>
-                            <button className="filter-btn">Delivered</button>
+                <div className="section-container">
+                    <div className="section-header">
+                        <div className="section-title">
+                            <i className="fas fa-truck"></i>
+                            <h2>Food Orders</h2>
                         </div>
                     </div>
 
@@ -491,9 +505,9 @@ const FoodModification = () => {
                         {foodOrders.map(order => (
                             <div key={order.id} className="order-card">
                                 <div className="order-card-header">
-                                    <div className="order-id">
-                                        <span className="id">{order.id}</span>
-                                        <span className="room">Room {order.roomNo}</span>
+                                    <div>
+                                        <span className="order-id">{order.id}</span>
+                                        <span className="order-room">Room {order.roomNo}</span>
                                     </div>
                                     {getStatusBadge(order.status)}
                                 </div>
@@ -503,10 +517,9 @@ const FoodModification = () => {
                                     <span>{order.guestName}</span>
                                 </div>
 
-                                <div className="order-items">
-                                    <h4>Order Items:</h4>
-                                    {order.items.map((item, index) => (
-                                        <div key={index} className="order-item">
+                                <div className="order-items-list">
+                                    {order.items.map((item, idx) => (
+                                        <div key={idx} className="order-item-row">
                                             <span className="item-name">{item.name}</span>
                                             <span className="item-qty">x{item.quantity}</span>
                                             <span className="item-price">₹{item.price * item.quantity}</span>
@@ -514,34 +527,20 @@ const FoodModification = () => {
                                     ))}
                                 </div>
 
-                                <div className="order-total">
-                                    <span>Total Amount:</span>
-                                    <span className="total-price">₹{order.totalAmount}</span>
+                                <div className="order-total-row">
+                                    <span>Total</span>
+                                    <span className="total-amount">₹{order.totalAmount}</span>
                                 </div>
 
-                                <div className="order-timing">
-                                    <div className="time">
-                                        <i className="fas fa-clock"></i>
-                                        <span>Ordered: {order.orderTime}</span>
-                                    </div>
-                                    <div className="time">
-                                        <i className="fas fa-hourglass-half"></i>
-                                        <span>ETA: {order.deliveryTime}</span>
-                                    </div>
+                                <div className="order-time-row">
+                                    <span><i className="fas fa-clock"></i> {order.orderTime}</span>
+                                    <span><i className="fas fa-hourglass-half"></i> {order.deliveryTime}</span>
                                 </div>
 
-                                {order.specialInstructions && (
-                                    <div className="special-instructions">
-                                        <i className="fas fa-info-circle"></i>
-                                        <span>{order.specialInstructions}</span>
-                                    </div>
-                                )}
-
-                                <div className="order-card-footer">
-                                    <button className="action-btn accept">Accept</button>
-                                    <button className="action-btn prepare">Start Preparing</button>
-                                    <button className="action-btn ready">Mark Ready</button>
-                                    <button className="action-btn view" onClick={() => {
+                                <div className="order-actions">
+                                    <button className="action-sm accept">Accept</button>
+                                    <button className="action-sm prepare">Prepare</button>
+                                    <button className="action-sm view" onClick={() => {
                                         setSelectedOrder(order);
                                         setShowOrderDetails(true);
                                     }}>
@@ -554,37 +553,25 @@ const FoodModification = () => {
                 </div>
             )}
 
-            {/* Kitchen Display Tab */}
+            {/* Kitchen Tab */}
             {activeTab === 'kitchen' && (
-                <div className="kitchen-section">
-                    <div className="kitchen-header">
-                        <h3>Kitchen Display System</h3>
-                        <div className="kitchen-stats">
-                            <div className="stat">
-                                <span className="label">Pending:</span>
-                                <span className="value">{orderStats.pending}</span>
-                            </div>
-                            <div className="stat">
-                                <span className="label">Preparing:</span>
-                                <span className="value">{orderStats.preparing}</span>
-                            </div>
-                            <div className="stat">
-                                <span className="label">Ready:</span>
-                                <span className="value">{orderStats.ready}</span>
-                            </div>
+                <div className="section-container">
+                    <div className="section-header">
+                        <div className="section-title">
+                            <i className="fas fa-fire"></i>
+                            <h2>Kitchen Display</h2>
                         </div>
                     </div>
 
                     <div className="kitchen-grid">
-                        <div className="kitchen-column pending">
-                            <h4><i className="fas fa-clock"></i> Pending</h4>
+                        <div className="kitchen-col pending">
+                            <h4><i className="fas fa-clock"></i> Pending ({orderStats.pending})</h4>
                             {foodOrders.filter(o => o.status === 'pending').map(order => (
                                 <div key={order.id} className="kitchen-card">
-                                    <div className="card-header">
-                                        <span className="order-id">{order.id}</span>
-                                        <span className="room">Room {order.roomNo}</span>
+                                    <div className="kitchen-card-header">
+                                        <span className="kitchen-order-id">{order.id}</span>
+                                        <span className="kitchen-room">Room {order.roomNo}</span>
                                     </div>
-                                    <div className="order-time">{order.orderTime}</div>
                                     <div className="kitchen-items">
                                         {order.items.map((item, i) => (
                                             <div key={i} className="kitchen-item">
@@ -593,20 +580,19 @@ const FoodModification = () => {
                                             </div>
                                         ))}
                                     </div>
-                                    <button className="start-btn">Start Preparing</button>
+                                    <button className="kitchen-btn start">Start</button>
                                 </div>
                             ))}
                         </div>
 
-                        <div className="kitchen-column preparing">
-                            <h4><i className="fas fa-utensils"></i> Preparing</h4>
+                        <div className="kitchen-col preparing">
+                            <h4><i className="fas fa-utensils"></i> Preparing ({orderStats.preparing})</h4>
                             {foodOrders.filter(o => o.status === 'preparing').map(order => (
                                 <div key={order.id} className="kitchen-card">
-                                    <div className="card-header">
-                                        <span className="order-id">{order.id}</span>
-                                        <span className="room">Room {order.roomNo}</span>
+                                    <div className="kitchen-card-header">
+                                        <span className="kitchen-order-id">{order.id}</span>
+                                        <span className="kitchen-room">Room {order.roomNo}</span>
                                     </div>
-                                    <div className="order-time">Started: {order.orderTime}</div>
                                     <div className="kitchen-items">
                                         {order.items.map((item, i) => (
                                             <div key={i} className="kitchen-item">
@@ -615,20 +601,19 @@ const FoodModification = () => {
                                             </div>
                                         ))}
                                     </div>
-                                    <button className="ready-btn">Mark Ready</button>
+                                    <button className="kitchen-btn ready">Ready</button>
                                 </div>
                             ))}
                         </div>
 
-                        <div className="kitchen-column ready">
-                            <h4><i className="fas fa-check-circle"></i> Ready</h4>
+                        <div className="kitchen-col ready">
+                            <h4><i className="fas fa-check-circle"></i> Ready ({orderStats.ready})</h4>
                             {foodOrders.filter(o => o.status === 'ready').map(order => (
                                 <div key={order.id} className="kitchen-card">
-                                    <div className="card-header">
-                                        <span className="order-id">{order.id}</span>
-                                        <span className="room">Room {order.roomNo}</span>
+                                    <div className="kitchen-card-header">
+                                        <span className="kitchen-order-id">{order.id}</span>
+                                        <span className="kitchen-room">Room {order.roomNo}</span>
                                     </div>
-                                    <div className="order-time">Ready since: {order.deliveryTime}</div>
                                     <div className="kitchen-items">
                                         {order.items.map((item, i) => (
                                             <div key={i} className="kitchen-item">
@@ -637,7 +622,7 @@ const FoodModification = () => {
                                             </div>
                                         ))}
                                     </div>
-                                    <button className="deliver-btn">Mark Delivered</button>
+                                    <button className="kitchen-btn deliver">Deliver</button>
                                 </div>
                             ))}
                         </div>
@@ -647,12 +632,15 @@ const FoodModification = () => {
 
             {/* Inventory Tab */}
             {activeTab === 'inventory' && (
-                <div className="inventory-section">
-                    <div className="inventory-header">
-                        <h3>Kitchen Inventory</h3>
-                        <button className="update-stock-btn">
+                <div className="section-container">
+                    <div className="section-header">
+                        <div className="section-title">
+                            <i className="fas fa-boxes"></i>
+                            <h2>Kitchen Inventory</h2>
+                        </div>
+                        <button className="update-btn">
                             <i className="fas fa-sync-alt"></i>
-                            Update Stock
+                            Update
                         </button>
                     </div>
 
@@ -662,17 +650,12 @@ const FoodModification = () => {
                             <div className="inventory-item">
                                 <span>Rice</span>
                                 <span className="stock">25 kg</span>
-                                <span className="status low">Low</span>
+                                <span className="stock-status good">Good</span>
                             </div>
                             <div className="inventory-item">
                                 <span>Wheat Flour</span>
                                 <span className="stock">15 kg</span>
-                                <span className="status critical">Critical</span>
-                            </div>
-                            <div className="inventory-item">
-                                <span>Spices Mix</span>
-                                <span className="stock">5 kg</span>
-                                <span className="status good">Good</span>
+                                <span className="stock-status low">Low</span>
                             </div>
                         </div>
 
@@ -681,152 +664,86 @@ const FoodModification = () => {
                             <div className="inventory-item">
                                 <span>Onions</span>
                                 <span className="stock">10 kg</span>
-                                <span className="status good">Good</span>
+                                <span className="stock-status good">Good</span>
                             </div>
                             <div className="inventory-item">
                                 <span>Tomatoes</span>
                                 <span className="stock">8 kg</span>
-                                <span className="status low">Low</span>
-                            </div>
-                            <div className="inventory-item">
-                                <span>Potatoes</span>
-                                <span className="stock">20 kg</span>
-                                <span className="status good">Good</span>
+                                <span className="stock-status low">Low</span>
                             </div>
                         </div>
 
                         <div className="inventory-card">
-                            <h4>Dairy Products</h4>
+                            <h4>Dairy</h4>
                             <div className="inventory-item">
                                 <span>Milk</span>
                                 <span className="stock">15 L</span>
-                                <span className="status good">Good</span>
+                                <span className="stock-status good">Good</span>
                             </div>
                             <div className="inventory-item">
                                 <span>Butter</span>
                                 <span className="stock">3 kg</span>
-                                <span className="status low">Low</span>
-                            </div>
-                            <div className="inventory-item">
-                                <span>Paneer</span>
-                                <span className="stock">4 kg</span>
-                                <span className="status good">Good</span>
-                            </div>
-                        </div>
-
-                        <div className="inventory-card">
-                            <h4>Meat & Seafood</h4>
-                            <div className="inventory-item">
-                                <span>Chicken</span>
-                                <span className="stock">12 kg</span>
-                                <span className="status good">Good</span>
-                            </div>
-                            <div className="inventory-item">
-                                <span>Fish</span>
-                                <span className="stock">5 kg</span>
-                                <span className="status low">Low</span>
+                                <span className="stock-status critical">Critical</span>
                             </div>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Add/Edit Menu Item Modal */}
+            {/* Add Item Modal */}
             {showAddItem && (
                 <div className="modal-overlay" onClick={() => setShowAddItem(false)}>
-                    <div className="menu-modal" onClick={e => e.stopPropagation()}>
-                        <div className="modal-header">
+                    <div className="modal-premium" onClick={e => e.stopPropagation()}>
+                        <div className="modal-header-premium">
                             <h3>
                                 <i className="fas fa-plus-circle"></i>
                                 Add Menu Item
                             </h3>
-                            <button className="close-btn" onClick={() => setShowAddItem(false)}>
+                            <button className="close-btn-premium" onClick={() => setShowAddItem(false)}>
                                 <i className="fas fa-times"></i>
                             </button>
                         </div>
 
-                        <form className="menu-form">
-                            <div className="form-row">
-                                <div className="form-group">
-                                    <label>Item Name *</label>
-                                    <input type="text" placeholder="Enter item name" />
+                        <div className="modal-body">
+                            <form className="modal-form">
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>Item Name</label>
+                                        <input type="text" placeholder="Enter item name" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Category</label>
+                                        <select>
+                                            <option>Main Course</option>
+                                            <option>Rice</option>
+                                            <option>Bread</option>
+                                            <option>Dessert</option>
+                                        </select>
+                                    </div>
                                 </div>
-                                <div className="form-group">
-                                    <label>Category *</label>
-                                    <select>
-                                        <option>Main Course</option>
-                                        <option>Rice</option>
-                                        <option>Bread</option>
-                                        <option>Dessert</option>
-                                        <option>Beverages</option>
-                                    </select>
-                                </div>
-                            </div>
 
-                            <div className="form-row">
-                                <div className="form-group">
-                                    <label>Cuisine</label>
-                                    <select>
-                                        <option>North Indian</option>
-                                        <option>South Indian</option>
-                                        <option>Hyderabadi</option>
-                                        <option>Chinese</option>
-                                    </select>
+                                <div className="form-row">
+                                    <div className="form-group">
+                                        <label>Price (₹)</label>
+                                        <input type="number" placeholder="Enter price" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Tax (%)</label>
+                                        <input type="number" defaultValue="18" />
+                                    </div>
                                 </div>
-                                <div className="form-group">
-                                    <label>Price (₹) *</label>
-                                    <input type="number" placeholder="Enter price" />
-                                </div>
-                            </div>
 
-                            <div className="form-row">
                                 <div className="form-group">
-                                    <label>Tax (%)</label>
-                                    <input type="number" placeholder="GST rate" defaultValue="18" />
+                                    <label>Description</label>
+                                    <textarea rows="3" placeholder="Describe the dish..."></textarea>
                                 </div>
-                                <div className="form-group">
-                                    <label>Preparation Time</label>
-                                    <input type="text" placeholder="e.g., 20 min" />
+
+                                <div className="form-actions">
+                                    <button type="button" className="cancel-btn">Cancel</button>
+                                    <button type="submit" className="submit-btn">Add Item</button>
                                 </div>
-                            </div>
-
-                            <div className="form-group">
-                                <label>Description</label>
-                                <textarea rows="3" placeholder="Describe the dish..."></textarea>
-                            </div>
-
-                            <div className="form-group">
-                                <label>Ingredients (comma separated)</label>
-                                <input type="text" placeholder="e.g., Chicken, Butter, Spices" />
-                            </div>
-
-                            <div className="form-row">
-                                <div className="form-group">
-                                    <label>Calories</label>
-                                    <input type="text" placeholder="e.g., 450 kcal" />
-                                </div>
-                                <div className="form-group">
-                                    <label>Tags</label>
-                                    <select multiple>
-                                        <option>Veg</option>
-                                        <option>Non-Veg</option>
-                                        <option>Popular</option>
-                                        <option>Spicy</option>
-                                        <option>Dessert</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div className="form-actions">
-                                <button type="button" className="cancel-btn" onClick={() => setShowAddItem(false)}>
-                                    Cancel
-                                </button>
-                                <button type="submit" className="submit-btn">
-                                    <i className="fas fa-check"></i>
-                                    Add Item
-                                </button>
-                            </div>
-                        </form>
+                            </form>
+                        </div>
                     </div>
                 </div>
             )}
@@ -834,81 +751,43 @@ const FoodModification = () => {
             {/* Order Details Modal */}
             {showOrderDetails && selectedOrder && (
                 <div className="modal-overlay" onClick={() => setShowOrderDetails(false)}>
-                    <div className="order-details-modal" onClick={e => e.stopPropagation()}>
-                        <div className="modal-header">
+                    <div className="modal-premium" onClick={e => e.stopPropagation()}>
+                        <div className="modal-header-premium">
                             <h3>
                                 <i className="fas fa-receipt"></i>
-                                Order Details - {selectedOrder.id}
+                                Order Details
                             </h3>
-                            <button className="close-btn" onClick={() => setShowOrderDetails(false)}>
+                            <button className="close-btn-premium" onClick={() => setShowOrderDetails(false)}>
                                 <i className="fas fa-times"></i>
                             </button>
                         </div>
 
-                        <div className="order-details-content">
-                            <div className="order-info">
-                                <div className="info-row">
-                                    <span className="label">Guest:</span>
-                                    <span className="value">{selectedOrder.guestName}</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label">Room:</span>
-                                    <span className="value">{selectedOrder.roomNo}</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label">Order Time:</span>
-                                    <span className="value">{selectedOrder.orderTime}</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label">Status:</span>
-                                    <span className="value">{getStatusBadge(selectedOrder.status)}</span>
-                                </div>
+                        <div className="modal-body">
+                            <div className="order-detail-row">
+                                <span>Order ID:</span>
+                                <strong>{selectedOrder.id}</strong>
+                            </div>
+                            <div className="order-detail-row">
+                                <span>Guest:</span>
+                                <strong>{selectedOrder.guestName}</strong>
+                            </div>
+                            <div className="order-detail-row">
+                                <span>Room:</span>
+                                <strong>{selectedOrder.roomNo}</strong>
                             </div>
 
-                            <h4>Order Items</h4>
-                            <table className="order-items-table">
-                                <thead>
-                                    <tr>
-                                        <th>Item</th>
-                                        <th>Qty</th>
-                                        <th>Price</th>
-                                        <th>Total</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {selectedOrder.items.map((item, index) => (
-                                        <tr key={index}>
-                                            <td>{item.name}</td>
-                                            <td>{item.quantity}</td>
-                                            <td>₹{item.price}</td>
-                                            <td>₹{item.price * item.quantity}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                                <tfoot>
-                                    <tr>
-                                        <td colSpan="3" className="total-label">Total Amount</td>
-                                        <td className="total-value">₹{selectedOrder.totalAmount}</td>
-                                    </tr>
-                                </tfoot>
-                            </table>
-
-                            {selectedOrder.specialInstructions && (
-                                <div className="special-notes">
-                                    <h4>Special Instructions:</h4>
-                                    <p>{selectedOrder.specialInstructions}</p>
+                            <h4>Items</h4>
+                            {selectedOrder.items.map((item, idx) => (
+                                <div key={idx} className="order-detail-item">
+                                    <span>{item.name}</span>
+                                    <span>x{item.quantity}</span>
+                                    <span>₹{item.price * item.quantity}</span>
                                 </div>
-                            )}
+                            ))}
 
-                            <div className="modal-actions">
-                                <button className="action-btn print">
-                                    <i className="fas fa-print"></i>
-                                    Print Bill
-                                </button>
-                                <button className="action-btn status">
-                                    <i className="fas fa-sync-alt"></i>
-                                    Update Status
-                                </button>
+                            <div className="order-total-display">
+                                <span>Total</span>
+                                <span className="total">₹{selectedOrder.totalAmount}</span>
                             </div>
                         </div>
                     </div>

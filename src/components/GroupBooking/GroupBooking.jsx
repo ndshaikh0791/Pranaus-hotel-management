@@ -165,111 +165,129 @@ const GroupBooking = () => {
         revenue: groupBookings.reduce((sum, g) => sum + g.totalAmount, 0)
     };
 
+    const filteredGroups = groupBookings.filter(group => {
+        if (activeTab === 'all') return true;
+        if (activeTab === 'active') return group.status === 'checked-in' || group.status === 'confirmed';
+        if (activeTab === 'pending') return group.status === 'pending';
+        if (activeTab === 'upcoming') return group.status === 'confirmed' && new Date(group.checkIn) > new Date();
+        if (activeTab === 'completed') return group.status === 'completed';
+        return true;
+    });
+
     return (
         <div className="groupbooking-container">
-            {/* Header */}
-            <div className="groupbooking-header">
-                <div className="header-left">
-                    <h1>
-                        <i className="fas fa-user-friends"></i>
-                        Group Booking
-                    </h1>
-                    <p>Manage bulk bookings, events, and group reservations</p>
-                </div>
-                <div className="header-right">
-                    <button className="new-group-btn" onClick={() => setShowGroupForm(true)}>
-                        <i className="fas fa-plus-circle"></i>
-                        New Group Booking
-                    </button>
-                    <button className="export-btn">
-                        <i className="fas fa-download"></i>
-                        Export
-                    </button>
+            {/* Premium Header */}
+            <div className="premium-header">
+                <div className="header-gradient"></div>
+                <div className="header-content">
+                    <div className="header-left">
+                        <div className="brand-badge">
+                            <span className="brand-naushad">Group</span>
+                            <span className="brand-pranav">Booking</span>
+                        </div>
+                        <h1 className="welcome-title">
+                            <i className="fas fa-user-friends"></i>
+                            Group Bookings
+                        </h1>
+                        <p className="welcome-subtitle">
+                            <i className="fas fa-calendar-alt"></i>
+                            Manage bulk bookings, events & group reservations
+                        </p>
+                    </div>
+                    <div className="header-right">
+                        <button className="add-btn" onClick={() => setShowGroupForm(true)}>
+                            <i className="fas fa-plus-circle"></i>
+                            New Group
+                        </button>
+                        <button className="export-btn">
+                            <i className="fas fa-download"></i>
+                            Export
+                        </button>
+                    </div>
                 </div>
             </div>
 
             {/* Stats Cards */}
-            <div className="group-stats">
+            <div className="stats-grid">
                 <div className="stat-card total">
-                    <div className="stat-icon">
+                    <div className="stat-icon blue-glow">
                         <i className="fas fa-calendar-check"></i>
                     </div>
-                    <div className="stat-info">
-                        <h3>Total Bookings</h3>
-                        <p className="stat-number">{stats.total}</p>
-                        <span className="stat-trend">This month</span>
+                    <div className="stat-content">
+                        <span className="stat-label">TOTAL BOOKINGS</span>
+                        <div className="stat-value">{stats.total}</div>
+                        <span className="stat-footer">
+                            <i className="fas fa-chart-line"></i> This month
+                        </span>
                     </div>
                 </div>
+
                 <div className="stat-card active">
-                    <div className="stat-icon">
+                    <div className="stat-icon green-glow">
                         <i className="fas fa-users"></i>
                     </div>
-                    <div className="stat-info">
-                        <h3>Active Groups</h3>
-                        <p className="stat-number">{stats.active}</p>
-                        <span className="stat-trend">Currently in hotel</span>
+                    <div className="stat-content">
+                        <span className="stat-label">ACTIVE GROUPS</span>
+                        <div className="stat-value">{stats.active}</div>
+                        <span className="stat-footer positive">
+                            <i className="fas fa-clock"></i> In hotel
+                        </span>
                     </div>
                 </div>
+
                 <div className="stat-card pending">
-                    <div className="stat-icon">
+                    <div className="stat-icon orange-glow">
                         <i className="fas fa-clock"></i>
                     </div>
-                    <div className="stat-info">
-                        <h3>Pending</h3>
-                        <p className="stat-number">{stats.pending}</p>
-                        <span className="stat-trend">Awaiting confirmation</span>
+                    <div className="stat-content">
+                        <span className="stat-label">PENDING</span>
+                        <div className="stat-value">{stats.pending}</div>
+                        <span className="stat-footer warning">
+                            <i className="fas fa-exclamation-triangle"></i> Awaiting
+                        </span>
                     </div>
                 </div>
-                <div className="stat-card completed">
-                    <div className="stat-icon">
-                        <i className="fas fa-check-double"></i>
-                    </div>
-                    <div className="stat-info">
-                        <h3>Completed</h3>
-                        <p className="stat-number">{stats.completed}</p>
-                        <span className="stat-trend">This month</span>
-                    </div>
-                </div>
+
                 <div className="stat-card guests">
-                    <div className="stat-icon">
+                    <div className="stat-icon purple-glow">
                         <i className="fas fa-user-friends"></i>
                     </div>
-                    <div className="stat-info">
-                        <h3>Total Guests</h3>
-                        <p className="stat-number">{stats.totalGuests}</p>
-                        <span className="stat-trend">Across all groups</span>
-                    </div>
-                </div>
-                <div className="stat-card rooms">
-                    <div className="stat-icon">
-                        <i className="fas fa-bed"></i>
-                    </div>
-                    <div className="stat-info">
-                        <h3>Total Rooms</h3>
-                        <p className="stat-number">{stats.totalRooms}</p>
-                        <span className="stat-trend">Blocked for groups</span>
-                    </div>
-                </div>
-                <div className="stat-card revenue">
-                    <div className="stat-icon">
-                        <i className="fas fa-rupee-sign"></i>
-                    </div>
-                    <div className="stat-info">
-                        <h3>Total Revenue</h3>
-                        <p className="stat-number">{formatCurrency(stats.revenue)}</p>
-                        <span className="stat-trend">From group bookings</span>
+                    <div className="stat-content">
+                        <span className="stat-label">TOTAL GUESTS</span>
+                        <div className="stat-value">{stats.totalGuests}</div>
+                        <span className="stat-footer">
+                            <i className="fas fa-bed"></i> {stats.totalRooms} rooms
+                        </span>
                     </div>
                 </div>
             </div>
 
+            {/* Summary Bar */}
+            <div className="summary-bar">
+                <div className="summary-item">
+                    <span className="summary-label">Total Revenue</span>
+                    <span className="summary-value">{formatCurrency(stats.revenue)}</span>
+                </div>
+                <div className="divider"></div>
+                <div className="summary-item">
+                    <span className="summary-label">Avg. Group Size</span>
+                    <span className="summary-value">{Math.round(stats.totalGuests / stats.total)}</span>
+                </div>
+                <div className="divider"></div>
+                <div className="summary-item">
+                    <span className="summary-label">Completed</span>
+                    <span className="summary-value positive">{stats.completed}</span>
+                </div>
+            </div>
+
             {/* Tabs */}
-            <div className="group-tabs">
+            <div className="quick-tabs">
                 <button 
                     className={`tab-btn ${activeTab === 'active' ? 'active' : ''}`}
                     onClick={() => setActiveTab('active')}
                 >
                     <i className="fas fa-users"></i>
-                    Active Groups
+                    Active
                 </button>
                 <button 
                     className={`tab-btn ${activeTab === 'pending' ? 'active' : ''}`}
@@ -297,239 +315,138 @@ const GroupBooking = () => {
                     onClick={() => setActiveTab('all')}
                 >
                     <i className="fas fa-list"></i>
-                    All Bookings
+                    All
                 </button>
             </div>
 
             {/* Groups Grid */}
             <div className="groups-grid">
-                {groupBookings
-                    .filter(group => {
-                        if (activeTab === 'all') return true;
-                        if (activeTab === 'active') return group.status === 'checked-in' || group.status === 'confirmed';
-                        if (activeTab === 'pending') return group.status === 'pending';
-                        if (activeTab === 'upcoming') return group.status === 'confirmed' && new Date(group.checkIn) > new Date();
-                        if (activeTab === 'completed') return group.status === 'completed';
-                        return true;
-                    })
-                    .map(group => (
-                        <div key={group.id} className="group-card">
-                            <div className="group-card-header">
-                                <div className="group-icon">
-                                    <i className="fas fa-users"></i>
-                                </div>
-                                <div className="group-title">
-                                    <h3>{group.groupName}</h3>
-                                    <p className="organizer">
-                                        <i className="fas fa-user"></i>
-                                        {group.organizer} • {group.organization}
-                                    </p>
-                                </div>
-                                <div className="group-status">
-                                    {getStatusBadge(group.status)}
-                                </div>
+                {filteredGroups.map(group => (
+                    <div key={group.id} className="group-card">
+                        <div className="group-card-header">
+                            <div className="group-icon">
+                                <i className="fas fa-users"></i>
                             </div>
-
-                            <div className="group-card-body">
-                                <div className="info-row">
-                                    <span className="label"><i className="fas fa-calendar-alt"></i> Check In:</span>
-                                    <span className="value">{group.checkIn}</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label"><i className="fas fa-calendar-check"></i> Check Out:</span>
-                                    <span className="value">{group.checkOut}</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label"><i className="fas fa-user-friends"></i> Group Size:</span>
-                                    <span className="value">{group.groupSize} guests</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label"><i className="fas fa-bed"></i> Rooms:</span>
-                                    <span className="value">{group.rooms} rooms</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label"><i className="fas fa-rupee-sign"></i> Total Amount:</span>
-                                    <span className="value amount">{formatCurrency(group.totalAmount)}</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label"><i className="fas fa-credit-card"></i> Payment:</span>
-                                    <span className="value">{getPaymentBadge(group.payment)}</span>
-                                </div>
-                                <div className="info-row">
-                                    <span className="label"><i className="fas fa-tag"></i> Room Types:</span>
-                                    <span className="value">
-                                        {group.roomTypes.map((type, index) => (
-                                            <span key={index} className="room-type-tag">{type}</span>
-                                        ))}
-                                    </span>
-                                </div>
+                            <div className="group-title">
+                                <h3>{group.groupName}</h3>
+                                <span className="group-org">{group.organization}</span>
                             </div>
+                            {getStatusBadge(group.status)}
+                        </div>
 
-                            <div className="group-card-footer">
-                                <button className="action-btn view" onClick={() => handleViewGroup(group)}>
-                                    <i className="fas fa-eye"></i>
-                                    View Details
-                                </button>
-                                <button className="action-btn edit">
-                                    <i className="fas fa-edit"></i>
-                                </button>
-                                <button className="action-btn more">
-                                    <i className="fas fa-ellipsis-v"></i>
-                                </button>
+                        <div className="group-card-body">
+                            <div className="info-row">
+                                <span><i className="fas fa-user"></i> {group.organizer}</span>
+                                <span><i className="fas fa-phone"></i> {group.phone}</span>
+                            </div>
+                            <div className="info-row">
+                                <span><i className="fas fa-calendar-alt"></i> {group.checkIn}</span>
+                                <span><i className="fas fa-calendar-check"></i> {group.checkOut}</span>
+                            </div>
+                            <div className="info-row">
+                                <span><i className="fas fa-user-friends"></i> {group.groupSize} guests</span>
+                                <span><i className="fas fa-bed"></i> {group.rooms} rooms</span>
+                            </div>
+                            <div className="room-types">
+                                {group.roomTypes.map((type, idx) => (
+                                    <span key={idx} className="room-tag">{type}</span>
+                                ))}
+                            </div>
+                            <div className="amount-row">
+                                <span>Total Amount</span>
+                                <span className="amount">{formatCurrency(group.totalAmount)}</span>
+                            </div>
+                            <div className="payment-row">
+                                {getPaymentBadge(group.payment)}
+                                <span className="advance">Advance: {formatCurrency(group.advancePaid)}</span>
                             </div>
                         </div>
-                    ))}
+
+                        <div className="group-card-footer">
+                            <button className="action-btn view" onClick={() => handleViewGroup(group)}>
+                                <i className="fas fa-eye"></i>
+                            </button>
+                            <button className="action-btn edit">
+                                <i className="fas fa-edit"></i>
+                            </button>
+                            <button className="action-btn more">
+                                <i className="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                ))}
             </div>
 
             {/* New Group Booking Modal */}
             {showGroupForm && (
                 <div className="modal-overlay" onClick={() => setShowGroupForm(false)}>
-                    <div className="group-form-modal" onClick={e => e.stopPropagation()}>
-                        <div className="modal-header">
+                    <div className="modal-premium" onClick={e => e.stopPropagation()}>
+                        <div className="modal-header-premium">
                             <h3>
                                 <i className="fas fa-plus-circle"></i>
                                 New Group Booking
                             </h3>
-                            <button className="close-btn" onClick={() => setShowGroupForm(false)}>
+                            <button className="close-btn-premium" onClick={() => setShowGroupForm(false)}>
                                 <i className="fas fa-times"></i>
                             </button>
                         </div>
 
-                        <form className="group-form">
-                            <div className="form-section">
-                                <h4>Group Information</h4>
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Group Name *</label>
-                                        <input type="text" placeholder="e.g., Corporate Conference" />
+                        <div className="modal-body">
+                            <form className="modal-form">
+                                <div className="form-section">
+                                    <h4>Group Information</h4>
+                                    <div className="form-row">
+                                        <div className="form-group">
+                                            <label>Group Name</label>
+                                            <input type="text" placeholder="e.g., Corporate Conference" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Organization</label>
+                                            <input type="text" placeholder="Company/Family name" />
+                                        </div>
                                     </div>
-                                    <div className="form-group">
-                                        <label>Organization/Event</label>
-                                        <input type="text" placeholder="Organization name" />
-                                    </div>
-                                </div>
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Organizer Name *</label>
-                                        <input type="text" placeholder="Full name" />
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Organizer Email *</label>
-                                        <input type="email" placeholder="email@example.com" />
-                                    </div>
-                                </div>
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Phone Number *</label>
-                                        <input type="tel" placeholder="+91 98765 43210" />
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Alternate Phone</label>
-                                        <input type="tel" placeholder="Optional" />
+                                    <div className="form-row">
+                                        <div className="form-group">
+                                            <label>Organizer Name</label>
+                                            <input type="text" placeholder="Full name" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Phone</label>
+                                            <input type="tel" placeholder="Contact number" />
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div className="form-section">
-                                <h4>Booking Details</h4>
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Check-in Date *</label>
-                                        <input type="date" />
+                                <div className="form-section">
+                                    <h4>Booking Details</h4>
+                                    <div className="form-row">
+                                        <div className="form-group">
+                                            <label>Check-in</label>
+                                            <input type="date" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Check-out</label>
+                                            <input type="date" />
+                                        </div>
                                     </div>
-                                    <div className="form-group">
-                                        <label>Check-out Date *</label>
-                                        <input type="date" />
-                                    </div>
-                                </div>
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Number of Guests *</label>
-                                        <input type="number" min="1" placeholder="Total guests" />
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Number of Rooms *</label>
-                                        <input type="number" min="1" placeholder="Rooms required" />
-                                    </div>
-                                </div>
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Room Types *</label>
-                                        <select multiple>
-                                            <option value="AC">AC Room</option>
-                                            <option value="Non-AC">Non-AC Room</option>
-                                            <option value="Deluxe AC">Deluxe AC Room</option>
-                                            <option value="Suite">Suite</option>
-                                        </select>
-                                        <small>Hold Ctrl to select multiple</small>
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Meal Plan</label>
-                                        <select>
-                                            <option>Room Only</option>
-                                            <option>Breakfast Included</option>
-                                            <option>Half Board (Breakfast + Dinner)</option>
-                                            <option>Full Board (All Meals)</option>
-                                        </select>
+                                    <div className="form-row">
+                                        <div className="form-group">
+                                            <label>Guests</label>
+                                            <input type="number" placeholder="Total guests" />
+                                        </div>
+                                        <div className="form-group">
+                                            <label>Rooms</label>
+                                            <input type="number" placeholder="Rooms needed" />
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div className="form-section">
-                                <h4>Payment Information</h4>
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Total Amount *</label>
-                                        <input type="number" placeholder="Total amount" />
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Advance Payment</label>
-                                        <input type="number" placeholder="Advance amount" />
-                                    </div>
+                                <div className="form-actions">
+                                    <button type="button" className="cancel-btn">Cancel</button>
+                                    <button type="submit" className="submit-btn">Create Booking</button>
                                 </div>
-                                <div className="form-row">
-                                    <div className="form-group">
-                                        <label>Payment Method</label>
-                                        <select>
-                                            <option>Online Transfer</option>
-                                            <option>Cash</option>
-                                            <option>Card</option>
-                                            <option>Cheque</option>
-                                        </select>
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Payment Status</label>
-                                        <select>
-                                            <option>Pending</option>
-                                            <option>Partial</option>
-                                            <option>Completed</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="form-section">
-                                <h4>Additional Requirements</h4>
-                                <div className="form-group">
-                                    <label>Transportation</label>
-                                    <input type="text" placeholder="Transport requirements" />
-                                </div>
-                                <div className="form-group">
-                                    <label>Special Requests</label>
-                                    <textarea rows="4" placeholder="Any special requests or requirements..."></textarea>
-                                </div>
-                            </div>
-
-                            <div className="form-actions">
-                                <button type="button" className="cancel-btn" onClick={() => setShowGroupForm(false)}>
-                                    Cancel
-                                </button>
-                                <button type="submit" className="submit-btn">
-                                    <i className="fas fa-check"></i>
-                                    Create Group Booking
-                                </button>
-                            </div>
-                        </form>
+                            </form>
+                        </div>
                     </div>
                 </div>
             )}
@@ -537,138 +454,67 @@ const GroupBooking = () => {
             {/* Group Details Modal */}
             {showGroupDetails && selectedGroup && (
                 <div className="modal-overlay" onClick={() => setShowGroupDetails(false)}>
-                    <div className="group-details-modal" onClick={e => e.stopPropagation()}>
-                        <div className="modal-header">
+                    <div className="modal-premium modal-lg" onClick={e => e.stopPropagation()}>
+                        <div className="modal-header-premium">
                             <h3>
                                 <i className="fas fa-info-circle"></i>
-                                Group Booking Details
+                                Group Details
                             </h3>
-                            <button className="close-btn" onClick={() => setShowGroupDetails(false)}>
+                            <button className="close-btn-premium" onClick={() => setShowGroupDetails(false)}>
                                 <i className="fas fa-times"></i>
                             </button>
                         </div>
 
-                        <div className="group-details-content">
+                        <div className="modal-body">
                             <div className="details-header">
-                                <div className="group-main-info">
-                                    <h2>{selectedGroup.groupName}</h2>
-                                    <p className="organization">{selectedGroup.organization}</p>
-                                    <div className="status-row">
-                                        {getStatusBadge(selectedGroup.status)}
-                                        {getPaymentBadge(selectedGroup.payment)}
-                                    </div>
-                                </div>
-                                <div className="booking-id">
-                                    <span>Booking #GRP{selectedGroup.id.toString().padStart(4, '0')}</span>
-                                </div>
+                                <h2>{selectedGroup.groupName}</h2>
+                                <p className="org-name">{selectedGroup.organization}</p>
                             </div>
 
                             <div className="details-grid">
-                                <div className="detail-card">
-                                    <h4><i className="fas fa-user"></i> Organizer Details</h4>
-                                    <div className="detail-item">
-                                        <span className="label">Name:</span>
-                                        <span className="value">{selectedGroup.organizer}</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Email:</span>
-                                        <span className="value">{selectedGroup.email}</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Phone:</span>
-                                        <span className="value">{selectedGroup.phone}</span>
-                                    </div>
+                                <div className="detail-item">
+                                    <span className="label">Organizer:</span>
+                                    <span className="value">{selectedGroup.organizer}</span>
                                 </div>
-
-                                <div className="detail-card">
-                                    <h4><i className="fas fa-calendar-alt"></i> Booking Period</h4>
-                                    <div className="detail-item">
-                                        <span className="label">Check In:</span>
-                                        <span className="value">{selectedGroup.checkIn}</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Check Out:</span>
-                                        <span className="value">{selectedGroup.checkOut}</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Nights:</span>
-                                        <span className="value">
-                                            {Math.ceil((new Date(selectedGroup.checkOut) - new Date(selectedGroup.checkIn)) / (1000 * 60 * 60 * 24))} nights
-                                        </span>
-                                    </div>
+                                <div className="detail-item">
+                                    <span className="label">Phone:</span>
+                                    <span className="value">{selectedGroup.phone}</span>
                                 </div>
-
-                                <div className="detail-card">
-                                    <h4><i className="fas fa-users"></i> Group Details</h4>
-                                    <div className="detail-item">
-                                        <span className="label">Group Size:</span>
-                                        <span className="value">{selectedGroup.groupSize} guests</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Rooms:</span>
-                                        <span className="value">{selectedGroup.rooms} rooms</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Room Types:</span>
-                                        <span className="value">
-                                            {selectedGroup.roomTypes.join(', ')}
-                                        </span>
-                                    </div>
+                                <div className="detail-item">
+                                    <span className="label">Email:</span>
+                                    <span className="value">{selectedGroup.email}</span>
                                 </div>
-
-                                <div className="detail-card">
-                                    <h4><i className="fas fa-rupee-sign"></i> Payment Details</h4>
-                                    <div className="detail-item">
-                                        <span className="label">Total Amount:</span>
-                                        <span className="value amount">{formatCurrency(selectedGroup.totalAmount)}</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Advance Paid:</span>
-                                        <span className="value">{formatCurrency(selectedGroup.advancePaid)}</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Balance:</span>
-                                        <span className="value">{formatCurrency(selectedGroup.totalAmount - selectedGroup.advancePaid)}</span>
-                                    </div>
+                                <div className="detail-item">
+                                    <span className="label">Check In:</span>
+                                    <span className="value">{selectedGroup.checkIn}</span>
                                 </div>
-
-                                <div className="detail-card full-width">
-                                    <h4><i className="fas fa-utensils"></i> Meals & Transport</h4>
-                                    <div className="detail-item">
-                                        <span className="label">Meals:</span>
-                                        <span className="value">{selectedGroup.meals}</span>
-                                    </div>
-                                    <div className="detail-item">
-                                        <span className="label">Transport:</span>
-                                        <span className="value">{selectedGroup.transport}</span>
-                                    </div>
+                                <div className="detail-item">
+                                    <span className="label">Check Out:</span>
+                                    <span className="value">{selectedGroup.checkOut}</span>
                                 </div>
-
-                                <div className="detail-card full-width">
-                                    <h4><i className="fas fa-clipboard-list"></i> Special Requests</h4>
-                                    <div className="detail-item">
-                                        <p className="special-requests">{selectedGroup.specialRequests}</p>
-                                    </div>
+                                <div className="detail-item">
+                                    <span className="label">Guests:</span>
+                                    <span className="value">{selectedGroup.groupSize}</span>
+                                </div>
+                                <div className="detail-item">
+                                    <span className="label">Rooms:</span>
+                                    <span className="value">{selectedGroup.rooms}</span>
+                                </div>
+                                <div className="detail-item">
+                                    <span className="label">Total Amount:</span>
+                                    <span className="value amount">{formatCurrency(selectedGroup.totalAmount)}</span>
                                 </div>
                             </div>
 
-                            <div className="details-actions">
-                                <button className="action-btn primary">
-                                    <i className="fas fa-edit"></i>
-                                    Edit Booking
-                                </button>
-                                <button className="action-btn secondary">
-                                    <i className="fas fa-print"></i>
-                                    Print Details
-                                </button>
-                                <button className="action-btn success">
-                                    <i className="fas fa-check-circle"></i>
-                                    Confirm Check-in
-                                </button>
-                                <button className="action-btn danger">
-                                    <i className="fas fa-times-circle"></i>
-                                    Cancel Booking
-                                </button>
+                            <div className="special-requests">
+                                <h4>Special Requests</h4>
+                                <p>{selectedGroup.specialRequests}</p>
+                            </div>
+
+                            <div className="modal-actions">
+                                <button className="action-btn primary">Edit</button>
+                                <button className="action-btn secondary">Print</button>
+                                <button className="action-btn success">Check In</button>
                             </div>
                         </div>
                     </div>
